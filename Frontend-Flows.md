@@ -101,3 +101,17 @@ The `current_user` object is provided by the `devise` gem, and will be `nil` if 
 
 Again, the [`app/frontend/application/index.js`](https://github.com/uwblueprint/help-lesotho/blob/d8821e4462805b07b805179a84cfc6dd9761e550/app/frontend/application/index.js) takes care of reading the `data` attribute and passing it to the `NavBarComponent` React component, and is read [here](https://github.com/uwblueprint/help-lesotho/blob/d8821e4462805b07b805179a84cfc6dd9761e550/app/frontend/application/home/home-search.jsx)
 
+
+## ..._Why?_
+
+Here are the benefits that this kind of webpacker/preact configuration allows
+- Full control over what is rendered server side or client side 
+- By building a single `pack` for the application of the site, the client only needs to load the bundle when browsing the site once.
+- Webpack
+  - The new defacto javascript bundler experience (think gulpjs, grunt, broccoli) but much more powerful, and with a hotloading-capable server to go
+  - [Full ES6 support via babel transpilation](https://github.com/uwblueprint/help-lesotho/blob/d8821e4462805b07b805179a84cfc6dd9761e550/config/webpack/loaders/babel.js)
+  - [Completely segregated code for the application and admin sections of the site, with the `common` modules sharing a single source of truth](https://github.com/uwblueprint/help-lesotho/tree/d8821e4462805b07b805179a84cfc6dd9761e550/app/frontend)
+  - [Full preact support in the build pipeline](https://github.com/uwblueprint/help-lesotho/blob/d8821e4462805b07b805179a84cfc6dd9761e550/config/webpack/loaders/preact.js)
+  - [Environment-specific bundling options (e.g. keeping readable source code in development and using minified code in production](https://github.com/uwblueprint/help-lesotho/blob/d8821e4462805b07b805179a84cfc6dd9761e550/config/webpack/production.js#L16-L27)
+  - Complete segregation of frontend javascript from ruby tools and asset pipeline - Webpack treats Javascript as a first-class citizen
+
