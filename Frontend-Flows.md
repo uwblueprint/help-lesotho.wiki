@@ -107,6 +107,7 @@ Again, the [`app/frontend/application/index.js`](https://github.com/uwblueprint/
 Here are the benefits that this kind of webpacker/preact configuration allows
 - Full control over what is rendered server side or client side 
 - By building a single `pack` for the application of the site, the client only needs to load the bundle when browsing the site once.
+- Complete removal of [https://robots.thoughtbot.com/a-tour-of-rails-jquery-ujs](https://robots.thoughtbot.com/a-tour-of-rails-jquery-ujs).  (Rails ships with jquery under the hood on its pages for some of its helper tags)
 - Webpack
   - The new defacto javascript bundler experience (think gulpjs, grunt, broccoli) but much more powerful, and with a hotloading-capable server to go
   - [Full ES6 support via babel transpilation](https://github.com/uwblueprint/help-lesotho/blob/d8821e4462805b07b805179a84cfc6dd9761e550/config/webpack/loaders/babel.js)
