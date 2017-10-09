@@ -115,3 +115,5 @@ Here are the benefits that this kind of webpacker/preact configuration allows
   - [Environment-specific bundling options (e.g. keeping readable source code in development and using minified code in production](https://github.com/uwblueprint/help-lesotho/blob/d8821e4462805b07b805179a84cfc6dd9761e550/config/webpack/production.js#L16-L27)
   - Complete segregation of frontend javascript from ruby tools and asset pipeline - Webpack treats Javascript as a first-class citizen
 
+# CSS Philosophy
+This project uses the [BassCSS framework](http://basscss.com/) for its CSS.  Bass CSS provides small, smart, css utility classes for almost any need.  When styling your views, you should _**always**_ be trying to describe its UI with the Bass CSS classes first.  Most of the time, you will find that you won't even need to create your own CSS class for the element, and you will have described the look of your element with much fewer characters than a CSS Class, _and_ that view file becomes the single source of truth for that element's look and feel! _whoo_
